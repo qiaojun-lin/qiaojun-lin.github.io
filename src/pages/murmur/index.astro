@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import { getCollection } from "astro:content";
+const notes = (await getCollection("murmur", ({ data }) => !data.draft))
+  .sort((a,b) => b.data.date.valueOf() - a.data.date.valueOf());
+const pageSize = 6;
+const pageNotes = notes.slice(0, pageSize);
+const totalPages = Math.ceil(notes.length / pageSize);
+---
+<BaseLayout title="Murmur — Qiao-Jun Lin">
+  <div class="page-wrap murmur-page">
+    <SectionHeading eyebrow="A PERSONAL NOTEBOOK" title="Murmur." intro="Not everything needs a conclusion. A few thoughts, moments, and fragments collected along the way." />
+    <div class="murmur-disclaimer">A small corner of the internet, written under a little pseudonym. ✳</div>
+    <div class="murmur-list">
+      {pageNotes.map((note) => <a class="murmur-entry" href={`/murmur/${note.id}/`}>
+        <span class="murmur-date">{note.data.date.toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" })}</span>
+        <div><span class="eyebrow">{note.data.category}</span><h2>{note.data.title || note.data.pseudonym}</h2><p>{note.data.tags.join(" · ")}</p></div><span class="entry-arrow">↗</span>
+      </a>)}
+    </div>
+    {notes.length === 0 && <p class="empty-note">No notes yet. Your first murmur can be as short or as unfinished as you like.</p>}
+    {totalPages > 1 && <nav class="pagination" aria-label="Murmur pages"><span class="pagination-current">Page 1 of {totalPages}</span><a href="/murmur/page/2/">Older notes →</a></nav>}
+  </div>
+</BaseLayout>

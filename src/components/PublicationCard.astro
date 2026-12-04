@@ -1,0 +1,25 @@
+---
+interface Props {
+  title: string; authors: string; journal?: string; year: number;
+  status: string; doi?: string; url?: string; pdf?: string; topics?: string[];
+}
+const { title, authors, journal, year, status, doi, url, pdf, topics = [] } = Astro.props;
+const label = status.replace("-", " ");
+---
+<article class="publication-card">
+  <div class="publication-meta">
+    <span>{year}</span>
+    <span class="status-tag">{label}</span>
+  </div>
+  <div>
+    <h3>{title}</h3>
+    <p class="authors">{authors}</p>
+    {journal && <p class="journal">{journal}</p>}
+    {topics.length > 0 && <div class="tag-row">{topics.map((topic) => <span class="tag">{topic}</span>)}</div>}
+    <div class="text-links">
+      {doi && <a href={doi.startsWith("http") ? doi : `https://doi.org/${doi}`} target="_blank" rel="noreferrer">DOI ↗</a>}
+      {url && <a href={url} target="_blank" rel="noreferrer">Journal ↗</a>}
+      {pdf && <a href={pdf} target="_blank" rel="noreferrer">PDF ↗</a>}
+    </div>
+  </div>
+</article>

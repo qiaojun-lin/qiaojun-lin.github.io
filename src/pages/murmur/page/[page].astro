@@ -1,0 +1,34 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import SectionHeading from "../../../components/SectionHeading.astro";
+import { getCollection } from "astro:content";
+const pageSize = 6;
+export async function getStaticPaths() {
+  const notes = (await getCollection("murmur", ({ data }) => !data.draft))
+    .sort((a,b) => b.data.date.valueOf() - a.data.date.valueOf());
+  const totalPages = Math.ceil(notes.length / pageSize);
+  return Array.from({ length: Math.max(0, totalPages - 1) }, (_, index) => {
+    const currentPage = index + 2;
+    return {
+      params: { page: String(currentPage) },
+      props: { notes: notes.slice((currentPage - 1) * pageSize, currentPage * pageSize), currentPage, totalPages }
+    };
+  });
+}
+const { notes, currentPage, totalPages } = Astro.props;
+const previousHref = currentPage === 2 ? "/murmur/" : `/murmur/page/${currentPage - 1}/`;
+const nextHref = currentPage < totalPages ? `/murmur/page/${currentPage + 1}/` : null;
+---
+<BaseLayout title={`Murmur — Page ${currentPage} — Qiao-Jun Lin`}>
+  <div class="page-wrap murmur-page">
+    <SectionHeading eyebrow="A PERSONAL NOTEBOOK" title="Murmur." intro="Not everything needs a conclusion. A few thoughts, moments, and fragments collected along the way." />
+    <div class="murmur-disclaimer">A small corner of the internet, written under a little pseudonym. ✳</div>
+    <div class="murmur-list">
+      {notes.map((note) => <a class="murmur-entry" href={`/murmur/${note.id}/`}>
+        <span class="murmur-date">{note.data.date.toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" })}</span>
+        <div><span class="eyebrow">{note.data.category}</span><h2>{note.data.title || note.data.pseudonym}</h2><p>{note.data.tags.join(" · ")}</p></div><span class="entry-arrow">↗</span>
+      </a>)}
+    </div>
+    <nav class="pagination" aria-label="Murmur pages"><a href={previousHref}>← Newer notes</a><span class="pagination-current">Page {currentPage} of {totalPages}</span>{nextHref ? <a href={nextHref}>Older notes →</a> : <span></span>}</nav>
+  </div>
+</BaseLayout>

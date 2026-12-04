@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import { getCollection, render } from "astro:content";
+const entries = (await getCollection("research")).sort((a,b) => a.data.order - b.data.order);
+const items = await Promise.all(entries.map(async (entry) => ({ entry, rendered: await render(entry) })));
+---
+<BaseLayout title="Research — Qiao-Jun Lin">
+  <div class="page-wrap">
+    <SectionHeading eyebrow="QUESTIONS I EXPLORE" title="Research." intro="I study the dynamics of the tropical atmosphere, from individual disturbances to large-scale climate variability." />
+    <div class="research-list">
+      {items.map(({ entry, rendered }, i) => { const { Content } = rendered; return <article class="research-item">
+        <span class="research-index">0{i+1}</span>
+        <div><h2>{entry.data.title}</h2><p>{entry.data.summary}</p><div class="prose"><Content /></div></div>
+        <span class="research-mark">✳</span>
+      </article>; })}
+    </div>
+  </div>
+</BaseLayout>

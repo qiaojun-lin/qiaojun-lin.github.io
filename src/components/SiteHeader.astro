@@ -1,0 +1,22 @@
+---
+const links = [
+  { label: "About", href: "/about/" },
+  { label: "Research", href: "/research/" },
+  { label: "Publications", href: "/publications/" },
+  { label: "Gallery", href: "/gallery/" },
+  { label: "Murmur", href: "/murmur/" }
+];
+const path = Astro.url.pathname;
+---
+<header class="site-header">
+  <a class="wordmark" href="/" aria-label="Qiao-Jun Lin home">
+    <span class="wordmark-name">Qiao-Jun Lin</span>
+    <span class="wordmark-note">RESEARCH · LIFE · LITTLE THINGS</span>
+  </a>
+  <nav class="main-nav" aria-label="Main navigation">
+    {links.map((link) => (
+      <a href={link.href} class:list={{ active: path.startsWith(link.href) }}>{link.label}</a>
+    ))}
+  </nav>
+  <a class="header-contact" href="mailto:replace-with-your-email@example.com">Say hello <span aria-hidden="true">↗</span></a>
+</header>

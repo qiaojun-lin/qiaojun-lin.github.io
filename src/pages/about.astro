@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+---
+<BaseLayout title="About — Qiao-Jun Lin">
+  <div class="page-wrap">
+    <SectionHeading eyebrow="A LITTLE INTRODUCTION" title="About me." intro="A scientist by training, a curious observer by nature." />
+    <div class="about-layout">
+      <div class="about-photo photo-placeholder"><span class="photo-cross">✳</span><span class="photo-label">YOUR PORTRAIT</span><span class="photo-hint">Add public/images/about.jpg</span></div>
+      <div class="prose">
+        <p class="lead">Hello, I'm Qiao-Jun Lin.</p>
+        <p>I'm a postdoctoral research associate in atmospheric and oceanic sciences at the University of Wisconsin–Madison. My research focuses on tropical atmospheric dynamics and climate variability.</p>
+        <p>I'm interested in understanding how tropical waves, convection, and large-scale circulation interact, and what these processes can tell us about weather and climate.</p>
+        <p>Outside research, this website is a place to collect photographs, small observations, and notes from everyday life.</p>
+        <p class="small-note">This introduction is a first-draft placeholder. Edit it to match the tone and details you want to share.</p>
+        <div class="text-links"><a href="/documents/cv.pdf">Download CV ↗</a><a href="https://scholar.google.com/" target="_blank" rel="noreferrer">Google Scholar ↗</a></div>
+      </div>
+    </div>
+    <section class="subsection">
+      <p class="eyebrow">THE SHORT VERSION</p><h2>A few milestones</h2>
+      <div class="timeline">
+        <div><span>2023 — Present</span><p><strong>Postdoctoral Research Associate</strong><br />University of Wisconsin–Madison</p></div>
+        <div><span>2019 — 2023</span><p><strong>Ph.D. in Atmospheric Sciences</strong><br />National Central University, Taiwan</p></div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import { getCollection } from "astro:content";
+const photos = await getCollection("gallery");
+const categories = ["All", "Research", "Conferences", "Travel", "Everyday"];
+---
+<BaseLayout title="Gallery — Qiao-Jun Lin">
+  <div class="page-wrap">
+    <SectionHeading eyebrow="FRAMES & FRAGMENTS" title="Gallery." intro="A visual collection of research, places, and everyday moments." />
+    <div class="gallery-grid">
+      {photos.map((photo) => <figure class="gallery-card">
+        <img src={photo.data.image} alt={photo.data.title} loading="lazy" />
+        <figcaption><span>{photo.data.category}</span><strong>{photo.data.title}</strong>{photo.data.caption && <p>{photo.data.caption}</p>}</figcaption>
+      </figure>)}
+    </div>
+    {photos.length === 0 && <p class="empty-note">Your photos will appear here. Add image entries in <code>src/content/gallery/</code>.</p>}
+  </div>
+</BaseLayout>

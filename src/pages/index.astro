@@ -1,0 +1,87 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+import PublicationCard from "../components/PublicationCard.astro";
+
+const pubs = (await getCollection("publications", ({ data }) => data.featured && data.status !== "under-review"))
+  .sort((a, b) => b.data.year - a.data.year)
+  .slice(0, 2);
+const notes = (await getCollection("murmur", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 2);
+const research = (await getCollection("research")).sort((a,b) => a.data.order - b.data.order).slice(0,3);
+---
+<BaseLayout title="Qiao-Jun Lin — Research, Life & Little Things">
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <p class="eyebrow">ATMOSPHERIC SCIENCE · MADISON, WI</p>
+      <h1>Curious about<br /><em>the atmosphere</em><span class="period">.</span></h1>
+      <p class="hero-intro">I'm Qiao-Jun, an atmospheric scientist interested in tropical dynamics, climate variability, and the stories hidden in our atmosphere.</p>
+      <div class="hero-actions">
+        <a class="button button-dark" href="/about/">A little about me <span>↗</span></a>
+        <a class="quiet-link" href="/research/">Explore my research</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-photo">
+        <div class="photo-placeholder">
+          <span class="photo-cross">✳</span>
+          <span class="photo-label">YOUR PHOTO GOES HERE</span>
+          <span class="photo-hint">Replace public/images/hero.jpg</span>
+        </div>
+      </div>
+      <div class="hero-caption"><span>01 / A view of the world</span><span>Madison, Wisconsin</span></div>
+      <span class="hero-stamp">QJL<br />✳</span>
+    </div>
+    <div class="hero-side-note">A SPACE FOR RESEARCH, PHOTOGRAPHS<br />AND EVERYTHING IN BETWEEN.</div>
+  </section>
+
+  <section class="intro-strip wrap">
+    <p class="eyebrow">A NOTE ABOUT THIS SPACE</p>
+    <p class="intro-statement">Part scientist, part observer.<br /><span>Always learning, always looking up.</span></p>
+    <a class="arrow-link" href="/about/">More about me <span>↗</span></a>
+  </section>
+
+  <section class="home-section wrap">
+    <div class="section-topline">
+      <div><p class="eyebrow">WHAT I THINK ABOUT</p><h2>Research interests</h2></div>
+      <a class="arrow-link" href="/research/">All research <span>↗</span></a>
+    </div>
+    <div class="interest-grid">
+      {research.map((item, i) => (
+        <a class="interest-card" href="/research/">
+          <span class="interest-number">0{i+1}</span>
+          <h3>{item.data.title}</h3>
+          <p>{item.data.summary}</p>
+          <span class="card-arrow">↗</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="feature-band">
+    <div class="wrap feature-inner">
+      <div><p class="eyebrow">SELECTED WORK</p><h2>Research, one question<br />at a time.</h2></div>
+      <div class="feature-copy"><p>Exploring tropical weather and climate through observations, theory, and model experiments.</p><a class="button button-outline" href="/publications/">Browse publications <span>↗</span></a></div>
+    </div>
+  </section>
+
+  <section class="home-section wrap">
+    <div class="section-topline">
+      <div><p class="eyebrow">ON THE RECORD</p><h2>Selected publications</h2></div>
+      <a class="arrow-link" href="/publications/">View all publications <span>↗</span></a>
+    </div>
+    {pubs.length > 0 ? <div class="publication-list">{pubs.map((pub) => <PublicationCard {...pub.data} />)}</div> :
+      <p class="empty-note">Your featured papers will appear here. Add Markdown files in <code>src/content/publications/</code>.</p>}
+  </section>
+
+  <section class="murmur-preview">
+    <div class="wrap murmur-preview-inner">
+      <div class="murmur-title"><p class="eyebrow">NOTES FROM THE IN-BETWEEN</p><h2>A little<br /><em>murmur.</em></h2><p>Small thoughts, passing moments, and things I don't want to forget.</p><a class="arrow-link" href="/murmur/">Enter the notebook <span>↗</span></a></div>
+      <div class="note-stack">
+        {notes.length > 0 ? notes.map((note) => <a class="note-card" href={`/murmur/${note.id}/`}><span>{note.data.category} · {note.data.date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</span><h3>{note.data.title || note.data.pseudonym}</h3><p>Read this note ↗</p></a>) :
+          <div class="note-card"><span>YOUR NOTEBOOK</span><h3>Your small notes will live here.</h3><p>Add your first note in the Murmur collection.</p></div>}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

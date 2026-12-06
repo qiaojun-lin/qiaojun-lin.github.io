@@ -31,7 +31,8 @@ const categories = ["All", "Travel", "Everyday", "Clouds"];
       <img
         src={photo.data.image}
         alt={photo.data.title}
-        loading="lazy"
+        loading="eager"
+        decoding="async"
       />
       <figcaption>
         <div class="gallery-meta">

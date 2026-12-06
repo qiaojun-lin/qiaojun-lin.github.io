@@ -1,0 +1,65 @@
+{
+  "$ref": "#/definitions/presentations",
+  "definitions": {
+    "presentations": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "conference": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "year": {
+          "type": "number"
+        },
+        "date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "integer",
+              "format": "unix-time"
+            }
+          ]
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "Invited Talk",
+            "Oral Presentation",
+            "Poster Presentation"
+          ]
+        },
+        "url": {
+          "type": "string"
+        },
+        "coauthors": {
+          "type": "string"
+        },
+        "$schema": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "conference",
+        "location",
+        "year",
+        "date",
+        "type"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

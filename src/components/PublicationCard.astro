@@ -1,25 +1,60 @@
+
 ---
 interface Props {
-  title: string; authors: string; journal?: string; year: number;
-  status: string; doi?: string; url?: string; pdf?: string; topics?: string[];
+  title: string;
+  authors: string;
+  journal?: string;
+  year: number;
+  status: string;
+  doi?: string;
+  url?: string;
+  pdf?: string;
+  topics?: string[];
 }
+
 const { title, authors, journal, year, status, doi, url, pdf, topics = [] } = Astro.props;
-const label = status.replace("-", " ");
+const yearUrl = doi
+  ? (doi.startsWith("http") ? doi : `https://doi.org/${doi}`)
+  : url;
 ---
+
+
 <article class="publication-card">
-  <div class="publication-meta">
-    <span>{year}</span>
-    <span class="status-tag">{label}</span>
-  </div>
   <div>
-    <h3>{title}</h3>
-    <p class="authors">{authors}</p>
-    {journal && <p class="journal">{journal}</p>}
-    {topics.length > 0 && <div class="tag-row">{topics.map((topic) => <span class="tag">{topic}</span>)}</div>}
-    <div class="text-links">
-      {doi && <a href={doi.startsWith("http") ? doi : `https://doi.org/${doi}`} target="_blank" rel="noreferrer">DOI ↗</a>}
-      {url && <a href={url} target="_blank" rel="noreferrer">Journal ↗</a>}
-      {pdf && <a href={pdf} target="_blank" rel="noreferrer">PDF ↗</a>}
-    </div>
+    <p class="publication-entry">
+      {authors.split("|").map((author, i, list) => (
+        <>
+          {i > 0 && (i === list.length - 1
+            ? (list.length > 2 ? ", and " : " and ")
+            : ", ")}
+          {author.startsWith("*") && (
+          <strong style="font-weight: 700; color: #000000;">
+            {author.substring(1)}
+          </strong>
+        )}
+        {!author.startsWith("*") && author}
+        </>
+      ))},{" "}
+      {yearUrl ? (
+        <a class="publication-year-link" href={yearUrl} target="_blank" rel="noreferrer">
+          {year}
+        </a>
+      ) : year}
+      : {title}.
+      {journal && <> <em>{journal}</em>.</>}
+    </p>
+
+    {pdf && (
+      <div class="text-links">
+        <a href={pdf} target="_blank" rel="noreferrer">PDF ↗</a>
+      </div>
+    )}
   </div>
+
+  {topics.length > 0 && (
+    <div class="tag-row">
+      {topics.map((topic) => <span class="tag">{topic}</span>)}
+    </div>
+  )}
 </article>
+

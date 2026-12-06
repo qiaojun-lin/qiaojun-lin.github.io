@@ -3,19 +3,47 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import PublicationCard from "../components/PublicationCard.astro";
 import { getCollection } from "astro:content";
-const all = (await getCollection("publications")).sort((a,b) => b.data.year - a.data.year);
-const published = all.filter(p => p.data.status !== "under-review");
-const underReview = all.filter(p => p.data.status === "under-review");
-const years = [...new Set(published.map(p => p.data.year))];
+
+const presentations = (await getCollection("presentations"))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const all = (await getCollection("publications"))
+  .filter(p => p.data.status !== "under-review")
+    .sort((a, b) => {
+    const dateA = a.data.date?.getTime() ?? new Date(a.data.year, 0, 1).getTime();
+    const dateB = b.data.date?.getTime() ?? new Date(b.data.year, 0, 1).getTime();
+    return dateB - dateA;
+  });
+
+const years = [...new Set(all.map(p => p.data.year))];
+console.log(all.map(p => ({ title: p.data.title, year: p.data.year })));
 ---
+
 <BaseLayout title="Publications — Qiao-Jun Lin">
   <div class="page-wrap">
-    <SectionHeading eyebrow="PAPERS & PRESENTATIONS" title="Publications." intro="A collection of research papers and work in progress. For the most up-to-date record, please also visit my Google Scholar profile." />
-    <div class="filter-row"><span class="eyebrow">BROWSE BY YEAR</span><div class="year-links"><a href="#all">All</a>{years.map(y => <a href={`#year-${y}`}>{y}</a>)}</div></div>
+    <SectionHeading
+    eyebrow="JOURNAL ARTICLES"
+    title="Publications."
+    intro="Journal articles from my research and collaborations."
+    />
+
+    <div class="filter-row">
+      <span class="eyebrow">BROWSE BY YEAR</span>
+      <div class="year-links">
+        <a href="#all">All</a>
+        {years.map(y => <a href={`#year-${y}`}>{y}</a>)}
+      </div>
+    </div>
+
     <section id="all">
-      {years.map(year => <div class="publication-year" id={`year-${year}`}><h2>{year}</h2><div class="publication-list">{published.filter(p => p.data.year === year).map(p => <PublicationCard {...p.data} />)}</div></div>)}
+      {years.map(year =>
+        <div class="publication-year" id={`year-${year}`}>
+          <h2>{year}</h2>
+          <div class="publication-list">
+            {all.filter(p => p.data.year === year).map(p => <PublicationCard {...p.data} />)}
+          </div>
+        </div>
+      )}
     </section>
-    {underReview.length > 0 && <section class="publication-year"><h2>Under review</h2><div class="publication-list">{underReview.map(p => <PublicationCard {...p.data} />)}</div></section>}
-    <p class="small-note">To add a paper, create a Markdown file in <code>src/content/publications/</code> or use Pages CMS after setup.</p>
   </div>
 </BaseLayout>

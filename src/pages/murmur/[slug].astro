@@ -8,10 +8,17 @@ export async function getStaticPaths() {
 const { note } = Astro.props;
 const { Content } = await render(note);
 ---
-<BaseLayout title={`${note.data.title || note.data.pseudonym} — Murmur`}>
+<BaseLayout title={`${note.data.title || note.data.pseudonym} — Notes`}>
   <article class="page-wrap note-article">
-    <a class="back-link" href="/murmur/">← Back to Murmur</a>
-    <p class="eyebrow">{note.data.category} · {note.data.date.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</p>
+    <a class="back-link" href="/murmur/">← Back to Notes</a>
+    <p class="eyebrow">
+      {note.data.category} · {note.data.date.toLocaleDateString("en-US", {
+        month: "long",
+        day: "numeric",
+        year: "numeric",
+        timeZone: "UTC"
+      })}
+    </p>
     <h1>{note.data.title || note.data.pseudonym}</h1>
     {note.data.cover && <img class="note-cover" src={note.data.cover} alt="" />}
     <div class="prose note-body"><Content /></div>

@@ -4,24 +4,97 @@ import SectionHeading from "../components/SectionHeading.astro";
 ---
 <BaseLayout title="About — Qiao-Jun Lin">
   <div class="page-wrap">
-    <SectionHeading eyebrow="A LITTLE INTRODUCTION" title="About me." intro="A scientist by training, a curious observer by nature." />
+    <SectionHeading eyebrow="A LITTLE INTRODUCTION" title="About me." intro="The work I do, the places I go, and the things I enjoy." />
     <div class="about-layout">
-      <div class="about-photo photo-placeholder"><span class="photo-cross">✳</span><span class="photo-label">YOUR PORTRAIT</span><span class="photo-hint">Add public/images/about.jpg</span></div>
+      <div class="about-photo">
+        <img src="/images/profile.jpg" alt="Qiao-Jun Lin" />
+      </div>
       <div class="prose">
         <p class="lead">Hello, I'm Qiao-Jun Lin.</p>
-        <p>I'm a postdoctoral research associate in atmospheric and oceanic sciences at the University of Wisconsin–Madison. My research focuses on tropical atmospheric dynamics and climate variability.</p>
-        <p>I'm interested in understanding how tropical waves, convection, and large-scale circulation interact, and what these processes can tell us about weather and climate.</p>
-        <p>Outside research, this website is a place to collect photographs, small observations, and notes from everyday life.</p>
-        <p class="small-note">This introduction is a first-draft placeholder. Edit it to match the tone and details you want to share.</p>
-        <div class="text-links"><a href="/documents/cv.pdf">Download CV ↗</a><a href="https://scholar.google.com/" target="_blank" rel="noreferrer">Google Scholar ↗</a></div>
+
+        <p>I'm a postdoctoral research associate in the Department of Atmospheric and Oceanic Sciences at the University of Wisconsin–Madison.</p>
+
+        <p>My research focuses on tropical cyclone genesis, tropical waves, and large-scale atmospheric dynamics. I'm particularly interested in how large-scale atmospheric environments and convective processes interact to shape tropical variability. By combining satellite observations, atmospheric reanalysis, and climate model simulations, I investigate the physical processes governing tropical weather and climate.</p>
+
+        <p>Outside of research, I enjoy watching baseball, going for a run, reading at coffee shops, and capturing everyday moments through photography. This website is also a place to collect these little experiences and discoveries along the way.</p>
+
+        <div class="text-links">
+          <a href="/documents/202612_CV_QJL.pdf">Download CV ↗</a>
+          <a href="https://scholar.google.com/citations?hl=zh-TW&user=0IF8pdsAAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noreferrer">Google Scholar ↗</a>
+        </div>
       </div>
     </div>
-    <section class="subsection">
-      <p class="eyebrow">THE SHORT VERSION</p><h2>A few milestones</h2>
-      <div class="timeline">
-        <div><span>2023 — Present</span><p><strong>Postdoctoral Research Associate</strong><br />University of Wisconsin–Madison</p></div>
-        <div><span>2019 — 2023</span><p><strong>Ph.D. in Atmospheric Sciences</strong><br />National Central University, Taiwan</p></div>
+
+
+<section class="subsection">
+
+  <h2>Work Experience</h2>
+  <div class="timeline">
+      <div class="timeline-entry">
+        <span class="timeline-year">2023—Present</span>
+        <strong>Postdoctoral Research Associate</strong>
+        <span class="timeline-affiliation">
+          Department of Atmospheric and Oceanic Sciences, University of Wisconsin–Madison
+        </span>
       </div>
-    </section>
+
+      <div class="timeline-entry">
+        <span class="timeline-year">2022-2023</span>
+        <strong>Visiting Scholar</strong>
+        <span class="timeline-affiliation">
+          Department of Atmospheric and Oceanic Sciences, University of Wisconsin–Madison
+        </span>
+      </div>
+  </div>
+
+  <h2>Education</h2>
+  <div class="timeline">
+    <div class="timeline-entry">
+        <span class="timeline-year">2019—2023</span>
+        <strong>Ph.D.</strong>
+        <span class="timeline-affiliation">
+          Department of Atmospheric Sciences, National Central University, Taiwan
+        </span>
+    </div>
+
+
+    <div class="timeline-entry">
+      <span class="timeline-year">2017—2019</span>
+        <strong>M.S.</strong>
+        <span class="timeline-affiliation">
+          Department of Atmospheric Sciences, National Central University, Taiwan
+        </span>
+    </div>
+
+    <div class="timeline-entry">
+      <span class="timeline-year">2013—2017</span>
+        <strong>B.S.</strong>
+        <span class="timeline-affiliation">
+          Department of Earth Sciences, National Taiwan Normal University, Taiwan
+        </span>
+    </div>
+
+  </div>
+
+  <h2>Awards & Fellowships</h2>
+  <div class="timeline awards-timeline">
+    <div>
+      <span>2023</span><p><strong>Terrestrial, Atmospheric and Oceanic Sciences (TAO) Young Scientist Award</strong></p>
+    </div>
+
+    <div>
+      <span>2021</span><p><strong>Graduate Student Study Abroad Program Fellowship, Ministry of Science and Technology, Taiwan</strong></p>
+    </div>
+
+    <div>
+      <span>2019</span><p><strong>Excellence Award, Graduate Students’ Poster Competition, Climate Analysis and Simulation, Atmospheric Sciences Discipline Annual Meeting, Taiwan</strong></p>
+    </div>
+
+    <div>
+      <span>2016</span><p><strong>Undergraduate Research Project Fellowship, Ministry of Science and Technology, Taiwan</strong></p>
+    </div>
+  </div>  
+</section>
+
   </div>
 </BaseLayout>

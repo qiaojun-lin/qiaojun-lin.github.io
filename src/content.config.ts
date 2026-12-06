@@ -8,6 +8,7 @@ const publications = defineCollection({
     authors: z.string(),
     journal: z.string().optional(),
     year: z.number(),
+    date: z.coerce.date().optional(),
     status: z.enum(["published", "accepted", "under-review", "preprint"]).default("published"),
     doi: z.string().optional(),
     url: z.string().optional(),
@@ -25,19 +26,35 @@ const murmur = defineCollection({
     date: z.coerce.date(),
     category: z.enum(["Life", "Travel", "Research Life", "Thoughts", "Photography"]).default("Thoughts"),
     pseudonym: z.string().default("a small note"),
+    description: z.string().optional(),
     cover: z.string().optional(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false)
   })
 });
 
-const gallery = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/gallery" }),
+const presentations = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/presentations" }),
   schema: z.object({
     title: z.string(),
+    conference: z.string(),
+    location: z.string(),
+    year: z.number(),
+    date: z.coerce.date(),
+    type: z.enum(["Invited Talk", "Oral Presentation", "Poster Presentation"]),
+    url: z.string().optional(),
+    coauthors: z.string().optional()
+  })
+});
+
+
+const gallery = defineCollection({
+    loader: glob({ pattern: "**/*.md", base: "./src/content/gallery" }),
+    schema: z.object({
+    title: z.string().optional(),
     image: z.string(),
-    category: z.enum(["Research", "Conferences", "Travel", "Everyday"]),
-    date: z.coerce.date().optional(),
+    category: z.enum(["Research", "Conferences", "Travel", "Everyday", "Clouds"]),
+    date: z.string().optional(),
     caption: z.string().optional()
   })
 });
@@ -53,4 +70,4 @@ const research = defineCollection({
   })
 });
 
-export const collections = { publications, murmur, gallery, research };
+export const collections = { publications, murmur, gallery, research, presentations };

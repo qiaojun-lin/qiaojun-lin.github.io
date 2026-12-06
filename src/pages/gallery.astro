@@ -2,18 +2,74 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import { getCollection } from "astro:content";
-const photos = await getCollection("gallery");
-const categories = ["All", "Research", "Conferences", "Travel", "Everyday"];
+
+const photos = (await getCollection("gallery")).sort((a, b) => {
+  const dateA = a.data.date ? new Date(a.data.date).getTime() : 0;
+  const dateB = b.data.date ? new Date(b.data.date).getTime() : 0;
+  return dateB - dateA;
+});
+
+const categories = ["All", "Travel", "Everyday", "Clouds"];
 ---
 <BaseLayout title="Gallery — Qiao-Jun Lin">
   <div class="page-wrap">
     <SectionHeading eyebrow="FRAMES & FRAGMENTS" title="Gallery." intro="A visual collection of research, places, and everyday moments." />
-    <div class="gallery-grid">
-      {photos.map((photo) => <figure class="gallery-card">
-        <img src={photo.data.image} alt={photo.data.title} loading="lazy" />
-        <figcaption><span>{photo.data.category}</span><strong>{photo.data.title}</strong>{photo.data.caption && <p>{photo.data.caption}</p>}</figcaption>
-      </figure>)}
+    <div class="gallery-filters">
+      {categories.map((category) => (
+        <button
+          class="gallery-filter"
+          data-category={category}
+          aria-pressed={category === "All" ? "true" : "false"}
+        >
+          {category}
+        </button>
+      ))}
     </div>
+    <div class="gallery-grid">
+  {photos.map((photo) => (
+    <figure class="gallery-card" data-category={photo.data.category}>
+      <img
+        src={photo.data.image}
+        alt={photo.data.title}
+        loading="lazy"
+      />
+      <figcaption>
+        <div class="gallery-meta">
+        <span class="gallery-date">{photo.data.date}</span>
+        <span class="gallery-category">{photo.data.category}</span>
+        </div>
+        <p class="gallery-caption">{photo.data.caption}</p>
+      </figcaption>
+    </figure>
+  ))}
+</div>
     {photos.length === 0 && <p class="empty-note">Your photos will appear here. Add image entries in <code>src/content/gallery/</code>.</p>}
   </div>
 </BaseLayout>
+
+<script>
+  const filters = document.querySelectorAll(".gallery-filter");
+  const cards = document.querySelectorAll(".gallery-card");
+
+  filters.forEach((filter) => {
+    filter.addEventListener("click", () => {
+      const selectedCategory = filter.getAttribute("data-category");
+
+      filters.forEach((button) => {
+        button.setAttribute("aria-pressed", "false");
+      });
+
+      filter.setAttribute("aria-pressed", "true");
+
+      cards.forEach((card) => {
+        const cardCategory = card.getAttribute("data-category");
+
+        if (selectedCategory === "All" || cardCategory === selectedCategory) {
+          card.removeAttribute("hidden");
+        } else {
+          card.setAttribute("hidden", "");
+        }
+      });
+    });
+  });
+</script>

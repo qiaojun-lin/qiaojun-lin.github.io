@@ -1,10 +1,9 @@
 ---
 const links = [
   { label: "About", href: "/about/" },
-  { label: "Research", href: "/research/" },
   { label: "Publications", href: "/publications/" },
-  { label: "Gallery", href: "/gallery/" },
-  { label: "Murmur", href: "/murmur/" }
+  { label: "Notes", href: "/murmur/" },
+  { label: "Gallery", href: "/gallery/" }
 ];
 const path = Astro.url.pathname;
 ---
@@ -18,5 +17,5 @@ const path = Astro.url.pathname;
       <a href={link.href} class:list={{ active: path.startsWith(link.href) }}>{link.label}</a>
     ))}
   </nav>
-  <a class="header-contact" href="mailto:replace-with-your-email@example.com">Say hello <span aria-hidden="true">↗</span></a>
+  <a class="header-contact" href="mailto:qiaojun327@gmail.com">Say hello <span aria-hidden="true">↗</span></a>
 </header>

@@ -172,64 +172,16 @@ img { max-width: 100%; display: block; }
 
 
 /* Gallery */
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 34px 24px;
-}
+.gallery-grid {display: grid; grid-template-columns: repeat(2, 1fr); gap: 34px 24px;}
+.gallery-card {margin: 0;}
+.gallery-card img {width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--paper-deep); display: block;}
+.gallery-card figcaption {display: flex; flex-direction: column; gap: 8px; padding-top: 10px;}
 
-.gallery-card {
-  margin: 0;
-}
-
-.gallery-card img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  background: var(--paper-deep);
-  display: block;
-}
-
-.gallery-card figcaption {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-top: 10px;
-}
-
-.gallery-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.gallery-date {
-  color: var(--muted);
-  font-size: 12px;
-  letter-spacing: 0;
-}
-
-.gallery-category {
-  color: var(--rust);
-  font-size: 13px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.gallery-caption {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.6;
-  margin: 0;
-}
-
-.gallery-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-  margin: 0 0 30px;
-  border-bottom: 1px solid var(--line);
-}
+.gallery-meta {display: flex; justify-content: space-between; align-items: center;}
+.gallery-date { color: var(--muted); font-size: 12px; letter-spacing: 0;}
+.gallery-category {color: var(--rust); font-size: 13px; letter-spacing: 1px; text-transform: uppercase;}
+.gallery-caption {color: var(--muted); font-size: 13px; line-height: 1.6; margin: 0;}
+.gallery-filters {display: flex; flex-wrap: wrap; gap: 24px; margin: 0 0 30px; border-bottom: 1px solid var(--line);}
 
 .gallery-filter {
   appearance: none;
@@ -246,15 +198,8 @@ img { max-width: 100%; display: block; }
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-.gallery-filter:hover {
-  color: var(--ink);
-}
-
-.gallery-filter[aria-pressed="true"] {
-  color: var(--olive);
-  border-bottom-color: var(--olive);
-  font-weight: 600;
-}
+.gallery-filter:hover {color: var(--ink);}
+.gallery-filter[aria-pressed="true"] { color: var(--olive); border-bottom-color: var(--olive); font-weight: 600;}
 
 
 .murmur-disclaimer { padding:17px 20px; background:#e9e5db; color:#66695f; font:italic 14px var(--serif); margin-bottom:40px; }
